@@ -26,6 +26,7 @@ local function nextcmd()
       local ok,e=pcall(function() for i=0,0x1FFF do t[#t+1]=string.char(emu.read(i,emu.memType.nesSaveRam)) end end)
       if not ok then L:write("DUMPERR "..tostring(e)) end
       h:write(table.concat(t)) h:close()
+    elseif a=="arm" then ARM(tonumber(b))
     elseif a=="poke" then emu.write(tonumber(b,16), tonumber(c2,16), emu.memType.nesSaveRam)
     elseif a=="quit" then break
     end
